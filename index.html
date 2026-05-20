@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="浪漫爱情主题网页 - 用爱心和音乐表达爱意">
+    <title>💕 浪漫爱情 - Love Forever 💕</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Lato:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- 样式表 -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- 动态光晕背景 -->
+    <div class="background-glow"></div>
+    <div class="background-blob blob-1"></div>
+    <div class="background-blob blob-2"></div>
+    <div class="background-blob blob-3"></div>
+    
+    <!-- 粒子画布背景 -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    
+    <!-- 鼠标跟随爱心 -->
+    <div class="cursor-heart" id="cursor-heart">💖</div>
+    
+    <!-- 点击涟漪容器 -->
+    <div class="ripple-container" id="ripple-container"></div>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+
+        <!-- Hero 区域 -->
+        <header class="hero-section">
+            <div class="hero-content">
+                <!-- 主标题 -->
+                <h1 class="main-title fade-in-up">
+                    <span class="title-line">我爱你</span>
+                </h1>
+
+                <!-- 副标题 -->
+                <p class="subtitle fade-in-up delay-1 handwriting">
+                    从遇见你的那一刻起
+                </p>
+
+                <!-- 大中心爱心 - 3D发光效果 -->
+                <div class="center-heart-container fade-in-up delay-2">
+                    <div class="center-heart">💗</div>
+                </div>
+
+                <!-- 装饰分隔线 -->
+                <div class="decorative-divider fade-in-up delay-3">
+                    <span class="divider-left"></span>
+                    <span class="diamond">✦</span>
+                    <span class="divider-right"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 文字展示区域 - 情书卡片 -->
+        <main class="content-section">
+            <div class="message-container">
+
+                <!-- 情书卡片 1 - 主情书 -->
+                <article class="love-letter-card fade-in-up delay-3">
+                    <div class="letter-envelope" onclick="toggleLetter(this)">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-body">
+                            <div class="envelope-seal">💕</div>
+                            <span class="envelope-label">点击打开情书</span>
+                        </div>
+                    </div>
+                    <div class="letter-content">
+                        <div class="letter-header">
+                            <h3 class="letter-title handwriting">致亲爱的你</h3>
+                            <div class="letter-decoration">✉️</div>
+                        </div>
+                        <div class="letter-body-text">
+                            <p class="letter-line">亲爱的臭小宝</p>
+                            <p class="letter-line">遇见你是我生命中最美的意外</p>
+                            <p class="letter-line">每一个想你的夜晚</p>
+                            <p class="letter-line">星星都在为我们祝福</p>
+                            <p class="letter-line highlight">对你的喜欢</p>
+                            <p class="letter-line highlight">像这颗心一样</p>
+                            <p class="letter-line emphasis">永远炽热 永不褪色</p>
+                            <p class="letter-line">我想和你一起</p>
+                            <p class="letter-line">走过每一个春夏秋冬</p>
+                            <p class="letter-line final">我爱你 ❤️</p>
+                        </div>
+                        <button class="close-letter-btn" onclick="event.stopPropagation(); closeLetter(this)">收起情书 ✕</button>
+                    </div>
+                </article>
+
+                <!-- 情书卡片 2 - 秘密心事 -->
+                <article class="love-letter-card fade-in-up delay-4">
+                    <div class="letter-book" onclick="toggleBook(this)">
+                        <div class="book-cover">
+                            <div class="book-spine"></div>
+                            <div class="book-front">
+                                <span class="book-icon">📖</span>
+                                <h4 class="book-title">专属秘密</h4>
+                                <p class="book-subtitle">我的心事只说给你听</p>
+                            </div>
+                            <div class="book-pages"></div>
+                        </div>
+                    </div>
+                    <div class="book-content">
+                        <div class="book-inner">
+                            <h3 class="book-chapter-title handwriting">我的心里话 💭</h3>
+                            <div class="book-paragraphs">
+                                <p>从心动那一刻开始</p>
+                                <p>我的目光就再也离不开你</p>
+                                <p>开心的第一时间想分享给你</p>
+                                <p class="emphasis-text">未来的路还很长</p>
+                                <p class="emphasis-text">我不想错过你的每一个瞬间</p>
+                                <p class="final-text">你就是我要找的人<br><span class="handwriting">永远爱你的人</span></p>
+                            </div>
+                        </div>
+                        <button class="close-book-btn" onclick="event.stopPropagation(); closeBook(this)">合上书本 ✕</button>
+                    </div>
+                </article>
+
+                <!-- 情书卡片 3 - 承诺卡片 -->
+                <article class="love-card promise-card fade-in-up delay-5">
+                    <div class="promise-icon-container">
+                        <span class="promise-ring">💍</span>
+                    </div>
+                    <blockquote class="love-message">
+                        <p class="promise-text handwriting">
+                            "愿时光不老，我们不散"
+                        </p>
+                        <footer class="message-author">— 今生今世的承诺</footer>
+                    </blockquote>
+                </article>
+
+                <!-- 情书卡片 4 - 臭小宝回忆录相册 (33张照片) -->
+                <article class="love-letter-card album-card fade-in-up delay-6">
+                    <div class="album-envelope" onclick="toggleAlbum(this)">
+                        <div class="album-envelope-flap"></div>
+                        <div class="album-envelope-body">
+                            <div class="album-seal">📸</div>
+                            <span class="album-label">点击打开回忆录</span>
+                            <span class="album-subtitle">珍藏我们的41个美好瞬间</span>
+                        </div>
+                    </div>
+                    <div class="album-content">
+                        <div class="album-header">
+                            <h3 class="album-title handwriting">🌟 臭小宝回忆录 🌟</h3>
+                            <p class="album-description">41张照片，记录我们的点点滴滴</p>
+                        </div>
+                        
+                        <!-- 图片轮播区域 - 纯图片模式 -->
+                        <div class="album-slideshow-container">
+                            <div class="album-slideshow" id="album-slideshow">
+                                <!-- 图片 1-33 自动生成 -->
+                                <div class="album-slide active" data-index="0"><img src="images/photo1.jpg" alt="照片1" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fce4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>1</text></svg>'"></div>
+                                <div class="album-slide" data-index="1"><img src="images/photo2.jpg" alt="照片2" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fff5f8%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>2</text></svg>'"></div>
+                                <div class="album-slide" data-index="2"><img src="images/photo3.jpg" alt="照片3" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23f8bbd9%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>3</text></svg>'"></div>
+                                <div class="album-slide" data-index="3"><img src="images/photo4.jpg" alt="照片4" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23ffe4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>4</text></svg>'"></div>
+                                <div class="album-slide" data-index="4"><img src="images/photo5.jpg" alt="照片5" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23e1bee7%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>5</text></svg>'"></div>
+                                <div class="album-slide" data-index="5"><img src="images/photo6.jpg" alt="照片6" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fce4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>6</text></svg>'"></div>
+                                <div class="album-slide" data-index="6"><img src="images/photo7.jpg" alt="照片7" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fff5f8%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>7</text></svg>'"></div>
+                                <div class="album-slide" data-index="7"><img src="images/photo8.jpg" alt="照片8" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23f8bbd9%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>8</text></svg>'"></div>
+                                <div class="album-slide" data-index="8"><img src="images/photo9.jpg" alt="照片9" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23ffe4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>9</text></svg>'"></div>
+                                <div class="album-slide" data-index="9"><img src="images/photo10.jpg" alt="照片10" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23e1bee7%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>10</text></svg>'"></div>
+                                <div class="album-slide" data-index="10"><img src="images/photo11.jpg" alt="照片11" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fce4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>11</text></svg>'"></div>
+                                <div class="album-slide" data-index="11"><img src="images/photo12.jpg" alt="照片12" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fff5f8%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>12</text></svg>'"></div>
+                                <div class="album-slide" data-index="12"><img src="images/photo13.jpg" alt="照片13" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23f8bbd9%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>13</text></svg>'"></div>
+                                <div class="album-slide" data-index="13"><img src="images/photo14.jpg" alt="照片14" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23ffe4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>14</text></svg>'"></div>
+                                <div class="album-slide" data-index="14"><img src="images/photo15.jpg" alt="照片15" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23e1bee7%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>15</text></svg>'"></div>
+                                <div class="album-slide" data-index="15"><img src="images/photo16.jpg" alt="照片16" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fce4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>16</text></svg>'"></div>
+                                <div class="album-slide" data-index="16"><img src="images/photo17.jpg" alt="照片17" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fff5f8%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>17</text></svg>'"></div>
+                                <div class="album-slide" data-index="17"><img src="images/photo18.jpg" alt="照片18" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23f8bbd9%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>18</text></svg>'"></div>
+                                <div class="album-slide" data-index="18"><img src="images/photo19.jpg" alt="照片19" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23ffe4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>19</text></svg>'"></div>
+                                <div class="album-slide" data-index="19"><img src="images/photo20.jpg" alt="照片20" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23e1bee7%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>20</text></svg>'"></div>
+                                <div class="album-slide" data-index="20"><img src="images/photo21.jpg" alt="照片21" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fce4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>21</text></svg>'"></div>
+                                <div class="album-slide" data-index="21"><img src="images/photo22.jpg" alt="照片22" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fff5f8%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>22</text></svg>'"></div>
+                                <div class="album-slide" data-index="22"><img src="images/photo23.jpg" alt="照片23" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23f8bbd9%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>23</text></svg>'"></div>
+                                <div class="album-slide" data-index="23"><img src="images/photo24.jpg" alt="照片24" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23ffe4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>24</text></svg>'"></div>
+                                <div class="album-slide" data-index="24"><img src="images/photo25.jpg" alt="照片25" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23e1bee7%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>25</text></svg>'"></div>
+                                <div class="album-slide" data-index="25"><img src="images/photo26.jpg" alt="照片26" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fce4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>26</text></svg>'"></div>
+                                <div class="album-slide" data-index="26"><img src="images/photo27.jpg" alt="照片27" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fff5f8%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>27</text></svg>'"></div>
+                                <div class="album-slide" data-index="27"><img src="images/photo28.jpg" alt="照片28" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23f8bbd9%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>28</text></svg>'"></div>
+                                <div class="album-slide" data-index="28"><img src="images/photo29.jpg" alt="照片29" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23ffe4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>29</text></svg>'"></div>
+                                <div class="album-slide" data-index="29"><img src="images/photo30.jpg" alt="照片30" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23e1bee7%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>30</text></svg>'"></div>
+                                <div class="album-slide" data-index="30"><img src="images/photo31.jpg" alt="照片31" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fce4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>31</text></svg>'"></div>
+                                <div class="album-slide" data-index="31"><img src="images/photo32.jpg" alt="照片32" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fff5f8%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>32</text></svg>'"></div>
+                                <div class="album-slide" data-index="32"><img src="images/photo33.jpg" alt="照片33" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23f8bbd9%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>33</text></svg>'"></div>
+                                <div class="album-slide" data-index="33"><img src="images/photo34.jpg" alt="照片34" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fce4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>34</text></svg>'"></div>
+                                <div class="album-slide" data-index="34"><img src="images/photo35.jpg" alt="照片35" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fff5f8%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>35</text></svg>'"></div>
+                                <div class="album-slide" data-index="35"><img src="images/photo36.jpg" alt="照片36" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23f8bbd9%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>36</text></svg>'"></div>
+                                <div class="album-slide" data-index="36"><img src="images/photo37.jpg" alt="照片37" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23ffe4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>37</text></svg>'"></div>
+                                <div class="album-slide" data-index="37"><img src="images/photo38.jpg" alt="照片38" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23e1bee7%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>38</text></svg>'"></div>
+                                <div class="album-slide" data-index="38"><img src="images/photo39.jpg" alt="照片39" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fce4ec%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>39</text></svg>'"></div>
+                                <div class="album-slide" data-index="39"><img src="images/photo40.jpg" alt="照片40" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23fff5f8%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>40</text></svg>'"></div>
+                                <div class="album-slide" data-index="40"><img src="images/photo41.jpg" alt="照片41" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22><rect fill=%22%23f8bbd9%22 width=%22100%%22 height=%22100%%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2220%22 fill=%22%23e91e63%22>41</text></svg>'"></div>
+                            </div>
+
+                            <!-- 导航按钮 -->
+                            <button class="slideshow-btn prev-btn" onclick="event.stopPropagation(); changeSlide(-1)" aria-label="上一张">❮</button>
+                            <button class="slideshow-btn next-btn" onclick="event.stopPropagation(); changeSlide(1)" aria-label="下一张">❯</button>
+
+                            <!-- 进度条（替代圆点指示器，适合大量图片） -->
+                            <div class="slideshow-progress-bar" onclick="event.stopPropagation()">
+                                <div class="progress-track" id="progress-track">
+                                    <div class="progress-fill" id="progress-fill"></div>
+                                </div>
+                            </div>
+
+                            <!-- 图片计数器 -->
+                            <div class="slide-counter">
+                                <span id="current-slide-num">1</span> / <span id="total-slides">41</span>
+                            </div>
+
+                            <!-- 快速跳转输入框 -->
+                            <div class="quick-jump" onclick="event.stopPropagation()">
+                                <label for="jump-input">跳转到：</label>
+                                <input type="number" id="jump-input" min="1" max="41" value="1" 
+                                       onchange="goToSlide(this.value - 1)">
+                                <button class="jump-btn" onclick="goToSlide(document.getElementById('jump-input').value - 1)">GO</button>
+                            </div>
+                        </div>
+
+                        <!-- 粒子强度指示器 -->
+                        <div class="particle-intensity-indicator">
+                            <span class="indicator-label">💖 爱意粒子强度：</span>
+                            <div class="intensity-bar">
+                                <div class="intensity-fill" id="intensity-fill"></div>
+                            </div>
+                            <span class="intensity-level" id="intensity-level">Level 1</span>
+                        </div>
+
+                        <button class="close-album-btn" onclick="event.stopPropagation(); closeAlbum(this)">收起回忆录 ✕</button>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+
+        <!-- 音乐控制区 -->
+        <section class="music-control-section" aria-label="背景音乐控制">
+            <button id="music-toggle-btn" class="music-btn" aria-label="播放/暂停音乐">
+                <span class="music-icon" id="music-icon">🎵</span>
+                <span class="music-text" id="music-text">点击播放音乐</span>
+            </button>
+
+            <!-- 音量控制 -->
+            <div class="volume-control" id="volume-control">
+                <label for="volume-slider" class="volume-label">🔊</label>
+                <input type="range" id="volume-slider" class="volume-slider"
+                       min="0" max="100" value="70" aria-label="音量调节">
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer-section">
+            <div class="footer-content">
+                <p class="footer-text">
+                    <span class="heart-small">♥</span>
+                    Made with love for you
+                    <span class="heart-small">♥</span>
+                </p>
+                <p class="timestamp" id="timestamp"></p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- 音频元素（隐藏） -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="assets/music/I Love You So-The Walters.mp3" type="audio/mpeg">
+        您的浏览器不支持音频播放
+    </audio>
+
+    <!-- JavaScript 模块 -->
+    <script src="js/particles.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
